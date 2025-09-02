@@ -1,0 +1,16 @@
+build/
+out/
+bin/
+obj/
+CMakeFiles/
+CMakeCache.txt
+.vscode/
+.idea/
+vcpkg_installed/
+.vcpkg*
+.DS_Store
+Thumbs.db
+*.zip
+*.tar
+*.tar.gz
+*.7z

@@ -1,0 +1,35 @@
+#include <gtest/gtest.h>
+
+
+class SignalingServer {
+public:
+    bool connect(std::string clientID) {
+        // Simulated connection logic
+        return !clientID.empty();
+    }
+
+    bool disconnect(std::string clientID) {
+        // Simulated disconnection logic
+        return !clientID.empty();
+    }
+};
+
+TEST(SignalingServerTest, Connect) {
+    SignalingServer server;
+    ASSERT_TRUE(server.connect("client123"));
+}
+
+TEST(SignalingServerTest, Disconnect) {
+    SignalingServer server;
+    ASSERT_TRUE(server.disconnect("client123"));
+}
+
+TEST(SignalingServerTest, ConnectInvalidClient) {
+    SignalingServer server;
+    ASSERT_FALSE(server.connect(""));
+}
+
+TEST(SignalingServerTest, DisconnectInvalidClient) {
+    SignalingServer server;
+    ASSERT_FALSE(server.disconnect(""));
+}

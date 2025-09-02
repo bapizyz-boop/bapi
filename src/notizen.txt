@@ -1,0 +1,51 @@
+https://github.com/ValveSoftware/GameNetworkingSockets/blob/8f4d800b2ac9690bb049d8012135dfedd19488b9/examples/example_chat.cpp#L390
+https://partner.steamgames.com/doc/api/ISteamNetworkingSockets !!!
+
+1.client und server sind schon verbunden aber server hat vielleicht nichts oder client hat nichts bekommen. debugs braucht für server.
+
+
+2.A SteamNetConnectionStatusChangedCallback_t callback will be triggered when we start connecting, and then another one on either timeout or successful connection.
+in client versuchen.(in website zeile 2)
+
+
+3.server code zeile 97 warum kommt das nicht.
+void SteamNetConnectionStatusChangedCallback(SteamNetConnectionStatusChangedCallback_t* pInfo)
+printf("test");
+
+4.[#1649632888 UDP 127.0.0.1:57086] closed by peer (5003): Timed out attempting to connect
+[#1649632888 UDP 127.0.0.1:57086] We are in state 4 and have been waiting 20.0s to be cleaned up.  Did you forget to call CloseConnection()?
+woher kommt dieser output aus.:
+这些消息是由 SteamNetworkingSockets 库内部生成的调试输出，指示连接在尝试建立时遇到了问题。具体地说，它们表示客户端尝试连接服务器，但在合理的时间内未能成功连接，导致连接超时并被关闭。
+
+要生成这些调试信息，您需要确保调试输出功能已启用。通常，您可以通过设置调试输出函数来获取此类信息。在您的代码中，已经设置了调试输出函数。
+设置调试输出函数
+
+在您的服务器代码中，以下几行代码已经设置了调试输出函数：SteamNetworkingUtils()->SetDebugOutputFunction(k_ESteamNetworkingSocketsDebugOutputType_Msg, SteamNetDebugOutput);
+该行代码调用了 SetDebugOutputFunction，并将 SteamNetDebugOutput 函数设置为处理调试输出的回调函数。
+调试输出函数
+
+下面是 SteamNetDebugOutput 函数的定义：static void SteamNetDebugOutput(ESteamNetworkingSocketsDebugOutputType eType, const char *pszMsg) {
+    std::cout << pszMsg << std::endl;
+}
+该函数简单地将接收到的调试消息输出到控制台。
+连接状态更改回调函数
+
+此外，您还设置了一个全局回调函数，用于处理连接状态更改事件：SteamNetworkingUtils()->SetGlobalCallback_SteamNetConnectionStatusChanged(SteamNetConnectionStatusChangedCallback);
+该行代码将 SteamNetConnectionStatusChangedCallback 函数设置为全局回调函数，用于处理连接状态更改事件。
+
+5. https://github.com/ValveSoftware/GameNetworkingSockets/blob/master/examples/example_chat.cpp#L234  s.690-699
+
+6. while (!g_bQuit) {    
+            PollIncomingMessages();
+            //PollConnectionStateChanges();
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        }
+7. loop problem. irgendwas wird blockiert. in der code eingabe problem.
+danach zeitmessung. wie lange dauert das. senden ungefähr 1g Datei zu compare. verbingungaufbau und gleich in test client und server.
+
+8. c bib für networkmeassure gucken.
+
+
+21,10
+1. latency in milliseconds zeigen.
+2. Flow completion time in allgemein zeigen. versuchen mit Z.B 100MB Daten schicken.

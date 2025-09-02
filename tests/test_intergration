@@ -1,0 +1,23 @@
+#include <gtest/gtest.h>
+
+// Example integration test: User -> Signaling Server
+class User {
+public:
+    std::string id;
+
+    User(std::string userId) : id(userId) {}
+
+    bool connectToServer(SignalingServer& server) {
+        return server.connect(id);
+    }
+};
+
+TEST(IntegrationTest, UserServerInteraction) {
+    SignalingServer server;
+    User user("user456");
+
+    ASSERT_TRUE(user.connectToServer(server));
+}
+
+// einfach demo schreiben und tcp schreiben. um Zu vergleichen, ob so besser ist oder gamingsockets besser . 
+  (throughput  gro-e datei shicken, vieleicht nicht so gut wie tcp)

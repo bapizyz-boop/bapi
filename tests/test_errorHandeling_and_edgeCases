@@ -1,0 +1,26 @@
+#include <gtest/gtest.h>
+
+
+class ErrorHandler {
+public:
+    std::string lastError;
+
+    void handleError(std::string error) {
+        lastError = error;
+    }
+
+    bool hasErrorOccurred() {
+        return !lastError.empty();
+    }
+};
+
+TEST(ErrorHandlingTest, RecordError) {
+    ErrorHandler errorHandler;
+    errorHandler.handleError("Network Error");
+    ASSERT_TRUE(errorHandler.hasErrorOccurred());
+}
+
+TEST(ErrorHandlingTest, NoErrorInitially) {
+    ErrorHandler errorHandler;
+    ASSERT_FALSE(errorHandler.hasErrorOccurred());
+}
